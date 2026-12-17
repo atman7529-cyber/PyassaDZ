@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="PyassaDZ - متجر قطع غيار السيارات في الجزائر">
+  <title>PyassaDZ | قطع غيار السيارات</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">P</span><span>Pyassa<span class="accent">DZ</span><small>قطع غيار السيارات</small></span></a>
+  <nav><a href="#catalog">المنتجات</a><a href="#how">كيف نطلب؟</a><button class="admin-link" id="adminOpen">الإدارة</button></nav>
+  <button class="cart-button" id="cartOpen" aria-label="السلة">السلة <b id="cartCount">0</b></button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">قطع غيار السيارات في الجزائر</span>
+      <h1>قطعتك المناسبة،<br><em>بكل سهولة.</em></h1>
+      <p>اكتشف قطع الغيار، ابحث حسب سيارتك، واطلب بكل سهولة مع الدفع عند الاستلام.</p>
+      <a class="primary-btn" href="#catalog">تصفح المنتجات <span>←</span></a>
+      <div class="trust-row"><span>✓ طلب سهل</span><span>✓ الدفع عند الاستلام</span><span>✓ دعم الزبائن</span></div>
+    </div>
+    <div class="hero-art" aria-label="رسم توضيحي لقطعة سيارة">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="part-card"><div class="gear">⚙</div><strong>PIÈCES AUTO</strong><small>PYASSADZ • ALGÉRIE</small></div>
+      <span class="floating-tag tag-a">Qualité</span><span class="floating-tag tag-b">Auto Parts</span>
+    </div>
+  </section>
+
+  <section class="search-strip">
+    <div><strong>ابحث عن قطعة غيار</strong><small>بالاسم أو المرجع أو نوع السيارة</small></div>
+    <label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="مثلاً: فلتر زيت، Clio 4..." autocomplete="off"><button id="clearSearch">مسح</button></label>
+  </section>
+
+  <section class="catalog section" id="catalog">
+    <div class="section-heading"><div><span class="eyebrow">كتالوج PyassaDZ</span><h2>منتجات مختارة</h2></div><span id="productCount" class="muted"></span></div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="الكل">الكل</button>
+      <button class="filter" data-category="فلاتر">فلاتر</button>
+      <button class="filter" data-category="فرامل">فرامل</button>
+      <button class="filter" data-category="محرك">المحرك</button>
+      <button class="filter" data-category="كهرباء">كهرباء</button>
+      <button class="filter" data-category="تعليق">تعليق</button>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state hidden" id="emptyState">لا توجد منتجات مطابقة. جرّب كلمة بحث أخرى.</div>
+  </section>
+
+  <section class="how section" id="how">
+    <div><span class="eyebrow">بكل بساطة</span><h2>كيف تطلب؟</h2></div>
+    <div class="steps">
+      <article><b>01</b><h3>اختر القطعة</h3><p>ابحث في الكتالوج واختر ما يناسب سيارتك.</p></article>
+      <article><b>02</b><h3>أدخل معلوماتك</h3><p>أضف الاسم ورقم الهاتف والولاية والعنوان.</p></article>
+      <article><b>03</b><h3>استلم وادفع</h3><p>نؤكد الطلب معك، والدفع عند الاستلام.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer><a class="brand" href="#"><span class="brand-mark">P</span><span>Pyassa<span class="accent">DZ</span><small>قطع غيار السيارات</small></span></a><p>© <span id="year"></span> PyassaDZ. جميع الحقوق محفوظة.</p><small>نسخة أولية تجريبية — الأسعار والمنتجات قابلة للتعديل.</small></footer>
+
+<div class="overlay hidden" id="cartOverlay">
+  <aside class="drawer">
+    <div class="drawer-head"><h2>سلة المشتريات</h2><button class="icon-btn" data-close="cartOverlay">✕</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom"><div class="total-line"><span>المجموع</span><strong id="cartTotal">0 دج</strong></div><button class="primary-btn full" id="checkoutOpen">إتمام الطلب</button></div>
+  </aside>
+</div>
+
+<div class="overlay hidden" id="checkoutOverlay">
+  <section class="modal">
+    <div class="drawer-head"><h2>معلومات التوصيل</h2><button class="icon-btn" data-close="checkoutOverlay">✕</button></div>
+    <p class="muted">الدفع نقداً عند استلام الطلب.</p>
+    <form id="checkoutForm" class="form-grid">
+      <label>الاسم الكامل<input name="customer" required placeholder="اسمك ولقبك"></label>
+      <label>رقم الهاتف<input name="phone" required inputmode="tel" pattern="[0-9+ ]{8,16}" placeholder="05 / 06 / 07"></label>
+      <label>الولاية<input name="wilaya" required placeholder="مثلاً: الجزائر"></label>
+      <label>البلدية<input name="commune" required placeholder="البلدية"></label>
+      <label class="wide">العنوان بالتفصيل<textarea name="address" required rows="2" placeholder="الحي، الشارع، رقم المنزل..."></textarea></label>
+      <label class="wide">ملاحظة (اختياري)<textarea name="note" rows="2" placeholder="نوع السيارة أو سنة الصنع..."></textarea></label>
+      <div class="wide order-summary" id="checkoutSummary"></div>
+      <button class="primary-btn full wide" type="submit">تأكيد الطلب بالدفع عند الاستلام</button>
+    </form>
+    <p class="tiny-note">تنبيه: هذه نسخة تجريبية تحفظ الطلبات على هذا الجهاز فقط. يلزم ربط قاعدة بيانات قبل استقبال طلبات حقيقية من الزبائن.</p>
+  </section>
+</div>
+
+<div class="overlay hidden" id="adminOverlay">
+  <section class="modal admin-modal">
+    <div class="drawer-head"><h2>إدارة المتجر</h2><button class="icon-btn" data-close="adminOverlay">✕</button></div>
+    <p class="tiny-note">لوحة تجريبية محلية. لا تستخدمها كإدارة إنتاجية قبل إضافة تسجيل دخول وقاعدة بيانات.</p>
+    <div class="admin-tabs"><button class="filter active" data-tab="productsTab">المنتجات</button><button class="filter" data-tab="ordersTab">الطلبات</button></div>
+    <div id="productsTab">
+      <form id="productForm" class="form-grid compact">
+        <input name="name" required placeholder="اسم القطعة">
+        <input name="car" required placeholder="السيارة المناسبة">
+        <input name="price" type="number" min="1" required placeholder="السعر بالدينار">
+        <select name="category"><option>فلاتر</option><option>فرامل</option><option>محرك</option><option>كهرباء</option><option>تعليق</option></select>
+        <input name="ref" placeholder="المرجع (اختياري)">
+        <button class="primary-btn" type="submit">إضافة المنتج</button>
+      </form>
+      <div id="adminProducts" class="admin-list"></div>
+    </div>
+    <div id="ordersTab" class="hidden"><div id="adminOrders" class="admin-list"></div></div>
+  </section>
+</div>
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
