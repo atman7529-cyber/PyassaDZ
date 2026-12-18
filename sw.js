@@ -1,4 +1,4 @@
-const CACHE = "pyassadz-v3";
+const CACHE = "pyassadz-v4";
 const ASSETS = [
   "./",
   "./index.html",

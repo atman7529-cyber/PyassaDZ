@@ -21,7 +21,7 @@ const safeStorage = {
   },
   removeItem(key) {
     try {
-      windowet.localStorage.removeItem(key);
+      window.localStorage.removeItem(key);
     } catch {
       memoryStore.delete(key);
     }
